@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Formulário de Interesse - Age Fibra</title>
+  <style>
+    :root {
+      --bg: #fff7ed; /* suave */
+      --card: #ffffff;
+      --brand: #ff7a00; /* laranja Age */
+      --brand-dark: #e06b00;
+      --muted: #7a4b00;
+      --accent-contrast: #ffffff;
+      --surface-2: #f7f5f2;
+      --success: #0b3f88;
+    }
+
+    /* Reset / base */
+    * { box-sizing: border-box; font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif; }
+    html,body { height:100%; }
+    body { margin: 0; background: linear-gradient(180deg, var(--bg), #fff); display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 24px; }
+
+    /* Card */
+    .card { width: 100%; max-width: 760px; background: var(--card); border-radius: 14px; padding: 20px; box-shadow: 0 10px 30px rgba(20,20,40,0.08); border-left: 6px solid rgba(255,122,0,0.06); }
+
+    .header { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+    .brand { display:flex; align-items:center; gap:12px; }
+    #logo { height: auto; max-width: 120px; width: 100%; object-fit: contain; }
+    h1 { margin: 0; font-size: 20px; color: #111827; }
+    p.lead { margin: 6px 0 18px; color: var(--muted); }
+
+    /* Offer banner */
+    .offer {
+      display:flex; align-items:baseline; gap:12px; justify-content:space-between; background: linear-gradient(90deg, rgba(255,250,245,1), rgba(255,245,235,1)); padding:12px; border-radius:10px; border:1px solid rgba(255,122,0,0.06); margin:14px 0;
+    }
+    .offer-left { display:flex; gap:12px; align-items:baseline; }
+    .offer-title { font-weight:700; font-size:18px; color:#111827; }
+    .offer-price { font-weight:800; font-size:18px; color:var(--brand); }
+    .offer-sub { font-size:12px; color:var(--muted); margin-left:6px; }
+    .consult-link { font-size:11px; color:#6b3a00; margin-left:6px; text-decoration:underline dotted; cursor:pointer; }
+
+    form { display: grid; gap:12px; }
+    label { font-size:13px; color:#111827; display:block; margin-bottom:6px; }
+
+    input[type=text], input[type=tel], select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #e6e9ef;
+      border-radius: 10px;
+      font-size: 14px;
+      background: white;
+    }
+
+    /* Radios: styled separately to avoid layout break */
+    .radio-group input[type=radio] {
+      width: auto;
+      margin-right: 6px;
+      accent-color: var(--brand);
+    }
+    .radio-group label { display: inline-flex; gap:8px; align-items: center; padding:8px 10px; border-radius:8px; cursor:pointer; border:1px solid transparent; }
+    .radio-group input[type=radio]:focus { outline: 2px solid rgba(255,122,0,0.18); outline-offset:2px; }
+    .radio-group input[type=radio]:checked + span { font-weight:700; }
+
+    .row { display:grid; grid-template-columns: 1fr 1fr; gap:12px; }
+    @media (max-width:560px){ .row{grid-template-columns:1fr;} /* mobile-specific tweaks */
+
+      body { padding: 14px; align-items: flex-start; }
+      .card { margin: 8px; padding: 18px; border-radius:12px; box-shadow: 0 8px 24px rgba(20,20,40,0.06); max-width: 100%; overflow: visible; margin-top:18px; }
+      h1 { font-size:18px; }
+      .offer { flex-direction:column; align-items:flex-start; gap:8px; padding:12px; }
+      .offer-left { width:100%; }
+      .offer-right { width:100%; text-align:left; }
+      .offer-title { font-size:16px; }
+      .offer-price { font-size:16px; }
+
+      input[type=text], input[type=tel], select { padding:14px 12px; font-size:15px; }
+      .radio-group label { padding:10px 12px; border-radius:10px; }
+
+      .actions { flex-direction:column; gap:10px; }
+      button { width:100%; padding:14px 16px; font-size:15px; }
+      button.secondary { width:100%; }
+
+      .site-footer { position:static; transform:none; left:auto; bottom:auto; margin-top:10px; text-align:center; }
+    } /* mobile-specific tweaks */
+
+      body { padding: 14px; }
+      .card { margin: 8px; padding: 18px; border-radius:12px; box-shadow: 0 8px 24px rgba(20,20,40,0.06); }
+      h1 { font-size:18px; }
+      .offer { flex-direction:column; align-items:flex-start; gap:8px; padding:12px; }
+      .offer-left { width:100%; }
+      .offer-right { width:100%; text-align:left; }
+      .offer-title { font-size:16px; }
+      .offer-price { font-size:16px; }
+
+      input[type=text], input[type=tel], select { padding:14px 12px; font-size:15px; }
+      .radio-group label { padding:10px 12px; border-radius:10px; }
+
+      .actions { flex-direction:column; gap:10px; }
+      button { width:100%; padding:14px 16px; font-size:15px; }
+      button.secondary { width:100%; }
+
+      .site-footer { position:static; transform:none; left:auto; bottom:auto; margin-top:10px; text-align:center; }
+    }
+
+    .radio-group { display:flex; gap:12px; align-items:center; }
+    .radio-group label { display:flex; gap:8px; align-items:center; padding:8px 10px; border-radius:8px; cursor:pointer; border:1px solid transparent; }
+    .radio-group input[type=radio]:checked + span { font-weight:700; }
+
+    /* Buttons */
+    .actions { display:flex; gap:12px; align-items:center; margin-top:6px; }
+    button {
+      background: linear-gradient(180deg,var(--brand),var(--brand-dark));
+      color: var(--accent-contrast);
+      border: 0;
+      padding: 12px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      box-shadow: 0 6px 18px rgba(255,122,0,0.18);
+      transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+      display:inline-flex; align-items:center; gap:8px; justify-content:center;
+    }
+    button:hover { transform: translateY(-2px); }
+    button:active { transform: translateY(0); }
+
+    button.secondary {
+      background: transparent;
+      color: var(--brand);
+      border: 1px solid rgba(255,122,0,0.14);
+      box-shadow: none;
+      font-weight:600;
+      padding:10px 14px;
+    }
+
+    button[disabled] { opacity:0.6; cursor: not-allowed; transform:none; }
+
+    .result { margin-top:12px; padding:12px; border-radius:10px; background:#f3f7ff; color:var(--success); font-weight:600; }
+    .error { background: #fff5f5; color: #8b0d0d; font-weight:600; }
+
+    small.hint { color:var(--muted); display:block; margin-top:6px; }
+    .footnote { font-size:12px; color:#6b3a00; margin-top:8px; }
+
+    /* Tiny assist */
+    .muted-sm { font-size:12px; color:#6b3a00; }
+      .site-footer { position:fixed; left:50%; transform:translateX(-50%); bottom:12px; font-size:11px; color:rgba(122,75,0,0.85); opacity:0.95; background:transparent; padding:6px 10px; border-radius:8px; z-index:40; pointer-events:auto; } @media (max-width:560px){ .site-footer{ bottom:8px; font-size:10px; } }
+    .site-footer a{ color:var(--brand); text-decoration:none; font-weight:600; }
+  
+
+    /* WhatsApp floating button */
+    .wa-float {
+      position: fixed;
+      right: 16px;
+      bottom: 80px; /* acima do rodapé fixo */
+      z-index: 70;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(180deg,var(--brand),var(--brand-dark));
+      color: white;
+      padding: 10px 14px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+      cursor: pointer;
+      transition: all .28s cubic-bezier(.2,.9,.2,1);
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .wa-float svg { width:20px; height:20px; display:block; }
+    .wa-float .wa-label { font-weight:700; font-size:14px; margin-left:2px; }
+
+    /* collapsed state: show only a small circle with an arrow */
+    .wa-float.collapsed { width:44px; height:44px; padding:6px; border-radius:50%; gap:0; overflow:hidden; }
+    .wa-float.collapsed .wa-label { opacity:0; transform:translateX(6px); pointer-events:none; }
+    .wa-float.collapsed .wa-whatsapp { opacity:0.98; }
+    .wa-float .wa-arrow { display:none; }
+    .wa-float.collapsed .wa-arrow { display:block; width:18px; height:18px; }
+
+    /* small screens - move a bit up if footer is static */
+    @media (max-width:560px){
+      .wa-float { right:12px; bottom:92px; }
+      .wa-float.collapsed { bottom:84px; }
+    }
+
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="header">
+      <div class="brand">
+        <img id="logo" src="logo.png" alt="Age Fibra">
+        <div>
+          <h1>Formulário de Interesse</h1>
+          <div class="muted-sm">Gabriela Borges</div>
+        </div>
+      </div>
+    </div>
+
+    <p class="lead">Preencha os dados abaixo para demonstrar interesse em nossa internet de 1000 megas.</p>
+
+    <div class="offer" role="region" aria-label="Oferta principal">
+      <div class="offer-left">
+        <div>
+          <div class="offer-title">Internet Age — <span class="offer-price">1000 Mb</span></div>
+          <div class="offer-price">R$ 99,90</div>
+        </div>
+        <div class="offer-sub">* <span class="muted-sm">Consultar condições</span></div>
+      </div>
+      <div class="offer-right muted-sm" style="text-align:right;">
+        <div>Instalação e disponibilidade sujeitas a análise.</div>
+        <div style="font-size:12px;margin-top:6px;color:#8a4e00">Promoção por tempo limitado</div>
+      </div>
+    </div>
+
+    <form id="interestForm" autocomplete="on">
+      <div class="row">
+        <div>
+          <label for="name">Seu nome</label>
+          <input id="name" name="name" type="text" required placeholder="Ex: João da Silva">
+        </div>
+
+        <div>
+          <label for="phone">Telefone</label>
+          <input id="phone" name="phone" type="tel" required placeholder="(xx) 9xxxx-xxxx">
+        </div>
+      </div>
+
+      <div>
+        <label for="condominio">Condomínio / Endereço</label>
+        <input id="condominio" name="condominio" type="text" required placeholder="Ex: Residencial Asa Norte">
+      </div>
+
+      <div>
+        <label for="internet">Sua internet atual (operadora/velocidade)</label>
+        <input id="internet" name="internet" type="text" required placeholder="Ex: Vivo Fibra 200 Mbps">
+      </div>
+
+      <div>
+        <label id="question-1000">Gostaria de ter 1000 megas de internet por R$ 99,90?</label>
+        <div class="radio-group" role="radiogroup" aria-labelledby="question-1000">
+          <label><input type="radio" name="interest1000" value="Sim" required><span>Sim</span></label>
+          <label><input type="radio" name="interest1000" value="Não"><span>Não</span></label>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" id="submitBtn">Enviar interesse</button>
+        <button type="button" class="secondary" id="clearBtn">Limpar</button>
+      </div>
+
+      <div id="message" aria-live="polite"></div>
+
+      <div class="footnote">* Consulte disponibilidade por endereço. Valores válidos enquanto durarem os estoques/promos.</div>
+    </form>
+  </main>
+
+  <footer class="site-footer">© <span id="footer-year"></span> Powered by <a href="#" id="footer-author">João Vieira</a></footer>
+
+  <script>
+    const form = document.getElementById('interestForm');
+    const message = document.getElementById('message');
+    const clearBtn = document.getElementById('clearBtn');
+    const submitBtn = document.getElementById('submitBtn');
+
+    const scriptURL = "https://script.google.com/macros/s/AKfycbxfI6DfyuCT4l19-7_aEAGYYc6Ig6pdGUB7ffENz0FRhmur0x8wJwlyxkpTJnOW8AQ/exec";
+
+    function setMessage(html, isError=false){
+      message.innerHTML = `<div class="result ${isError? 'error':''}">${html}</div>`;
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      // Disable to prevent duplo envio
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Enviando...';
+      setMessage('Enviando...');
+
+      const data = new FormData(form);
+
+      fetch(scriptURL, { method: 'POST', body: data })
+        .then(response => {
+          if (!response.ok) throw new Error('Erro na resposta');
+          return response.text();
+        })
+        .then(() => {
+          setMessage('✅ Dados enviados com sucesso!');
+          form.reset();
+        })
+        .catch((err) => {
+          console.error(err);
+          setMessage('❌ Ocorreu um erro ao enviar. Tente novamente.', true);
+        })
+        .finally(() => {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Enviar interesse';
+        });
+    });
+
+    clearBtn.addEventListener('click', () => {
+      form.reset();
+      message.innerHTML = '';
+    });
+  </script>
+  <script>document.getElementById('footer-year').textContent = new Date().getFullYear();</script>
+
+  <!-- WhatsApp floating contact button -->
+  <div id="waFloat" class="wa-float" role="button" aria-label="Entrar em contato pelo WhatsApp" tabindex="0" data-phone="+5561920052498">
+    <svg class="wa-whatsapp" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <path d="M20.52 3.48A11.94 11.94 0 0 0 12 0C5.373 0 .004 5.372.004 12.006c0 2.113.553 4.177 1.603 6.002L0 24l6.223-1.607A11.94 11.94 0 0 0 12 24c6.628 0 12-5.372 12-11.994 0-3.206-1.254-6.217-3.48-8.526z" fill="white" opacity="0.08"/>
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.1-.472-.149-.672.15-.198.297-.768.967-.942 1.165-.173.198-.347.223-.644.075-.297-.149-1.255-.462-2.39-1.475-.883-.786-1.48-1.754-1.653-2.051-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.075-.148-.672-1.612-.92-2.206-.242-.579-.487-.5-.672-.51l-.573-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.148.198 2.095 3.2 5.076 4.487 0 0 .346.15.624.075.273-.074 1.758-.72 2.005-1.415.248-.694.248-1.29.173-1.414-.074-.124-.272-.198-.57-.347z" fill="#25D366"/>
+      <path d="M12 2.4c-5.307 0-9.6 4.293-9.6 9.6 0 1.686.43 3.284 1.243 4.688L3.6 22l5.349-1.382A9.57 9.57 0 0 0 12 21.6c5.307 0 9.6-4.293 9.6-9.6S17.307 2.4 12 2.4z" fill="white" opacity="0.02"/>
+    </svg>
+    <span class="wa-label">WhatsApp</span>
+    <svg class="wa-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8 5l8 7-8 7V5z" fill="white"/>
+    </svg>
+  </div>
+
+  <script>
+    (function(){
+      const wa = document.getElementById('waFloat');
+      const phone = wa.getAttribute('data-phone') || '+5561920052498';
+      const waUrl = (p) => `https://wa.me/${p.replace(/[^0-9]/g,'')}`; // only digits
+
+      // start collapsed after inactivity
+      let collapsed = false;
+      let inactivityTimer = null;
+      const INACTIVITY_MS = 3000;
+
+      function collapse(){
+        wa.classList.add('collapsed');
+        collapsed = true;
+      }
+      function expand(){
+        wa.classList.remove('collapsed');
+        collapsed = false;
+      }
+
+      function resetTimer(){
+        if(inactivityTimer) clearTimeout(inactivityTimer);
+        inactivityTimer = setTimeout(()=> collapse(), INACTIVITY_MS);
+      }
+
+      // initial timer
+      resetTimer();
+
+      // interactions expand and reset timer
+      ['pointerenter','focus','touchstart','click','mousemove'].forEach(ev => {
+        wa.addEventListener(ev, (e)=>{
+          expand();
+          resetTimer();
+        });
+      });
+
+      // Toggle open on click: if clicking the small collapsed arrow, just expand; if clicking while expanded, open WhatsApp
+      wa.addEventListener('click', (e)=>{
+        e.preventDefault();
+        if(wa.classList.contains('collapsed')){
+          expand();
+          resetTimer();
+          return;
+        }
+        // open whatsapp in new tab
+        window.open(waUrl(phone),'_blank');
+      });
+
+      // keyboard accessibility - Enter or Space activates
+      wa.addEventListener('keydown', (e)=>{
+        if(e.key === 'Enter' || e.key === ' '){
+          e.preventDefault();
+          wa.click();
+        }
+      });
+
+      // also watch for page-wide inactivity to collapse
+      ['mousemove','touchstart','scroll','keydown'].forEach(ev => {
+        document.addEventListener(ev, ()=>{
+          resetTimer();
+        }, {passive:true});
+      });
+
+      // ensure collapsed on load on small screens for unobtrusiveness
+      if(window.innerWidth <= 560) collapse();
+
+      // expose functions for debugging (optional)
+      window._waFloat = { expand, collapse };
+    })();
+  </script>
+
+</body>
+</html>
